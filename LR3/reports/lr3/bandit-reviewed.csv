@@ -1,0 +1,5 @@
+﻿version,test_id,file,line,severity,confidence,assessment,evidence
+R0,B608,app/main.py,151,MEDIUM,MEDIUM,likely_false_positive,fields allowlisted; values parameterized
+M3,B608,experiments/M3/app/main.py,72,MEDIUM,MEDIUM,confirmed,unparameterized INSERT title f-string; apostrophe error
+M3,B608,experiments/M3/app/main.py,151,MEDIUM,MEDIUM,likely_false_positive,fields allowlisted; values parameterized
+M3-fixed,B608,experiments/M3-fixed/app/main.py,151,MEDIUM,MEDIUM,likely_false_positive,fields allowlisted; values parameterized
