@@ -1,0 +1,6 @@
+2026-12-11 local execution environment:
+- bandit: not installed; pip installation attempted but package index cannot be reached (DNS/network error).
+- ruff: not installed; cannot verify lint results locally.
+- Do NOT treat the missing bandit-*.json files as zero findings.
+- Run LR3/scripts/02_security.ps1 from the actual repository once both tools are installed.
+- The inspected R0/M3/M3-fixed SQL is documented in docs/security-review.md.

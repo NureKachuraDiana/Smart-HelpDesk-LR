@@ -1,0 +1,52 @@
+# Первинна відповідь AI — без виправлень, збережена до запуску нових тестів
+# Дата: 2026-12-11. Модель: GPT-6, текстовий режим.
+# Вхід: LR1/docs/requirements.md + LR1/docs/api-contract.md, LR2/tests/conftest.py,
+# LR2/tests/test_issues.py, LR2/app/main.py та LR2/app/schemas.py.
+# Завдання: запропонувати до 8 нових тестів pytest для прогалин T0; змінювати лише тести.
+# Увага: початковий тест атомарності є слабким — перевіряє лише 422, але не повторний GET.
+
+
+def test_ai_mixed_patch_rejected(client):
+    created = client.post('/issues', json={'title':'Atomic case', 'priority':'medium', 'assignee_id':1})
+    issue_id=created.json()['id']
+    response=client.patch(f'/issues/{issue_id}', json={'priority':'high','assignee_id':999})
+    assert response.status_code==422
+
+
+def test_ai_apostrophe_saved_exactly(client):
+    created=client.post('/issues',json={'title':"O'Brien"})
+    assert created.status_code==201
+    issue_id=created.json()['id']
+    read=client.get(f'/issues/{issue_id}')
+    assert read.status_code==200
+    assert read.json()['title']=="O'Brien"
+
+
+def test_ai_unknown_field_rejects_combined_patch(client):
+    created=client.post('/issues',json={'title':'Unknown field case','priority':'medium'})
+    issue_id=created.json()['id']
+    response=client.patch(f'/issues/{issue_id}',json={'priority':'high','admin':True})
+    assert response.status_code==422
+    assert client.get(f'/issues/{issue_id}').json()['priority']=='medium'
+
+
+def test_ai_invalid_json_list_rejected(client):
+    response=client.post('/issues',json=['title','Invalid type'])
+    assert response.status_code==422
+
+
+def test_ai_invalid_status_does_not_mutate_issue(client):
+    created=client.post('/issues',json={'title':'Wrong status case'})
+    issue_id=created.json()['id']
+    response=client.patch(f'/issues/{issue_id}/status',json={'status':'OPENED'})
+    assert response.status_code==422
+    assert client.get(f'/issues/{issue_id}').json()['status']=='OPEN'
+
+
+def test_ai_closed_issue_rejects_priority_edit(client):
+    created=client.post('/issues',json={'title':'Closed priority case'})
+    issue_id=created.json()['id']
+    assert client.patch(f'/issues/{issue_id}/status',json={'status':'CLOSED'}).status_code==200
+    response=client.patch(f'/issues/{issue_id}',json={'priority':'high'})
+    assert response.status_code==409
+    assert client.get(f'/issues/{issue_id}').json()['priority']=='medium'

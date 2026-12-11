@@ -1,0 +1,57 @@
+name: LR3 tests and controlled mutations
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'LR3/**'
+      - '.github/workflows/lr3-tests.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'LR3/**'
+      - '.github/workflows/lr3-tests.yml'
+
+jobs:
+  verify-lr3:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python 3.13
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Install test and security tools
+        run: python -m pip install -r LR3/requirements-test.txt
+      - name: Check clean integration T1 and coverage
+        working-directory: LR3
+        run: |
+          python -m pytest -q
+          python -m pytest --cov=app --cov-branch --cov-report=term-missing --cov-report=json:reports/lr3/coverage-ci.json
+      - name: Prepare independent mutants (never committed)
+        run: python LR3/scripts/prepare_mutants.py
+      - name: Run independent T0/T1 matrix and API controls
+        run: |
+          python LR3/scripts/run_experiment.py
+          python LR3/scripts/control_behaviors.py
+          python LR3/scripts/assert_matrix.py
+      - name: Run Ruff on clean code
+        working-directory: LR3
+        run: python -m ruff check app tests --select E4,E7,E9,F,I
+      - name: Bandit scans (record findings without suppressing evidence)
+        working-directory: LR3
+        shell: bash
+        run: |
+          set +e
+          python -m bandit -r app -f json -o reports/lr3/bandit-r0.json
+          echo "R0 Bandit exit status: $?"
+          python -m bandit -r experiments/M3/app -f json -o reports/lr3/bandit-m3.json
+          echo "M3 Bandit exit status: $?"
+          python -m bandit -r experiments/M3-fixed/app -f json -o reports/lr3/bandit-m3-fixed.json
+          echo "M3-fixed Bandit exit status: $?"
+          exit 0
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lr3-experiment-results
+          path: LR3/reports/lr3/

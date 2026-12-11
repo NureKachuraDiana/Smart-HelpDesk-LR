@@ -1,0 +1,43 @@
+{
+  "source_archive": "Smart-HelpDesk-LR-main.zip",
+  "source_archive_sha256": "8d0c4037bf689c1d727e764a2f3f8f2e394b1498a6525185b309ed5a59aeed5b",
+  "git_tag_lab02_implemented": "UNVERIFIED: ZIP export has no .git",
+  "git_tag_lab03_verified": "NOT_CREATED",
+  "R0_app_sha256_bundle": "eaed6a52e7aeb37e019e2c86af3a6cd4499497bef3dc6a6c952dba17959f2573",
+  "T0_tests_sha256_bundle": "9a0b1dc23cb35ffb87ac9174c9c81ffbb4263db851e2d51afda38a88935603fe",
+  "T1_tests_sha256_bundle": "d3d6dae6ddbd5d27f8d8b193a4abac90704dda2d0487256c65ee9588426703a8",
+  "python_version": "3.13.5",
+  "python_os": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "local_dependency_versions": {
+    "pytest": "9.0.2",
+    "fastapi": "0.128.2",
+    "httpx": "0.28.1",
+    "pydantic": "2.13.5",
+    "pytest_cov": "7.0.0",
+    "coverage": "7.13.3",
+    "bandit": "NOT_AVAILABLE",
+    "ruff": "NOT_AVAILABLE"
+  },
+  "mutants": {
+    "M1": {
+      "app_sha256_bundle": "c83281fe959725567b9466eccea8e2697e2d4fe75694ae5a5b178e5f2bd67f08",
+      "tests_sha256_bundle": "d3d6dae6ddbd5d27f8d8b193a4abac90704dda2d0487256c65ee9588426703a8"
+    },
+    "M2": {
+      "app_sha256_bundle": "57e5093cb2b4ea81b53d146ae30e7c51465472a503911aface21b4c924fcf113",
+      "tests_sha256_bundle": "d3d6dae6ddbd5d27f8d8b193a4abac90704dda2d0487256c65ee9588426703a8"
+    },
+    "M3": {
+      "app_sha256_bundle": "a0cb4156de09db93c90ca67c49a7cb3f21605ac023ced07767581da3d713be4e",
+      "tests_sha256_bundle": "d3d6dae6ddbd5d27f8d8b193a4abac90704dda2d0487256c65ee9588426703a8"
+    },
+    "M1-fixed": {
+      "app_sha256_bundle": "c5ed42648cd464ef3c3ff3a46dee23675f5bcb4e17dabfc85f7e3b84d262723d",
+      "tests_sha256_bundle": "d3d6dae6ddbd5d27f8d8b193a4abac90704dda2d0487256c65ee9588426703a8"
+    },
+    "M3-fixed": {
+      "app_sha256_bundle": "c5ed42648cd464ef3c3ff3a46dee23675f5bcb4e17dabfc85f7e3b84d262723d",
+      "tests_sha256_bundle": "d3d6dae6ddbd5d27f8d8b193a4abac90704dda2d0487256c65ee9588426703a8"
+    }
+  }
+}

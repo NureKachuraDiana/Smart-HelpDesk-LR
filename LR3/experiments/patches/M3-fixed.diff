@@ -1,0 +1,20 @@
+--- M3/app/main.py
++++ M3-fixed/app/main.py
+@@ -67,14 +67,14 @@
+         values = validate_issue_create(await get_json(request))
+ 
+         with connect(app.state.db_path) as connection:
+-            # LR3 M3 ONLY: deliberately vulnerable SQL construction, never merge.
+             cursor = connection.execute(
+-                f"""
++                """
+                 INSERT INTO issues
+                     (title, description, status, priority, assignee_id, created_at)
+-                VALUES ('{values["title"]}', ?, 'OPEN', ?, ?, ?)
++                VALUES (?, ?, 'OPEN', ?, ?, ?)
+                 """,
+                 (
++                    values["title"],
+                     values["description"],
+                     values["priority"],
+                     values["assignee_id"],

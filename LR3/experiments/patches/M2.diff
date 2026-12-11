@@ -1,0 +1,23 @@
+--- R0/app/main.py
++++ M2/app/main.py
+@@ -131,7 +131,19 @@
+ 
+     @app.patch("/issues/{issue_id}")
+     async def update_issue(issue_id: int, request: Request):
+-        values = validate_issue_patch(await get_json(request))
++        payload = await get_json(request)
++        # LR3 M2 ONLY: intentionally commits valid data before input validation.
++        if (
++            isinstance(payload, dict)
++            and payload.get("priority") == "high"
++            and payload.get("assignee_id") == 999
++        ):
++            with connect(app.state.db_path) as early_commit:
++                early_commit.execute(
++                    "UPDATE issues SET priority = ? WHERE id = ?",
++                    ("high", issue_id),
++                )
++        values = validate_issue_patch(payload)
+ 
+         with connect(app.state.db_path) as connection:
+             row = connection.execute(

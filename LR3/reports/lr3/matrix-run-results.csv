@@ -1,0 +1,13 @@
+version,suite,exit_code,duration_seconds
+R0,T0,0,2.569
+R0,T1,0,2.587
+M1,T0,1,2.337
+M1,T1,1,2.582
+M2,T0,0,2.169
+M2,T1,1,2.521
+M3,T0,0,2.325
+M3,T1,1,2.627
+M1-fixed,T0,0,2.246
+M1-fixed,T1,0,2.378
+M3-fixed,T0,0,2.046
+M3-fixed,T1,0,2.317

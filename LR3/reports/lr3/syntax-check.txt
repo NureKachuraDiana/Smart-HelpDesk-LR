@@ -1,0 +1,2 @@
+Python 3.13.5 compileall: PASS
+Files: LR3/app LR3/tests LR3/scripts LR3/experiments/M1/app LR3/experiments/M2/app LR3/experiments/M3/app

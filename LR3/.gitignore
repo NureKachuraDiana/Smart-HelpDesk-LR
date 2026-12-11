@@ -1,0 +1,16 @@
+# Experimental mutants must never be merged into main.
+experiments/M1/
+experiments/M2/
+experiments/M3/
+experiments/M1-fixed/
+experiments/M3-fixed/
+# Local test output / databases
+__pycache__/
+*.pyc
+.pytest_cache/
+.coverage
+.coverage.*
+data/
+*.db
+*.sqlite
+.venv/

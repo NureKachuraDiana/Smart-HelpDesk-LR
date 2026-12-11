@@ -1,0 +1,35 @@
+...........................................F...............              [100%]
+=================================== FAILURES ===================================
+______________ test_ai_mixed_patch_rejected_and_no_fields_changed ______________
+
+client = <starlette.testclient.TestClient object at 0x7f98b11d2cf0>
+
+    def test_ai_mixed_patch_rejected_and_no_fields_changed(client):
+        """FR-03 AC-03-02, FR-07 AC-07-02: a 422 alone does not prove atomicity."""
+        created = client.post(
+            "/issues",
+            json={"title": "Atomic case", "priority": "medium", "assignee_id": 1},
+        )
+        assert created.status_code == 201
+        issue_id = created.json()["id"]
+        before = client.get(f"/issues/{issue_id}").json()
+        result = client.patch(
+            f"/issues/{issue_id}",
+            json={"priority": "high", "assignee_id": 999},
+        )
+        assert result.status_code == 422
+        after = client.get(f"/issues/{issue_id}")
+        assert after.status_code == 200
+>       assert after.json()["priority"] == before["priority"] == "medium"
+E       AssertionError: assert 'high' == 'medium'
+E         
+E         - medium
+E         + high
+
+../../tests/test_lr3_ai.py:23: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_lr3_ai.py::test_ai_mixed_patch_rejected_and_no_fields_changed - AssertionError: assert 'high' == 'medium'
+  
+  - medium
+  + high
+1 failed, 58 passed in 1.05s

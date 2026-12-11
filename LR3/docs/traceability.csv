@@ -1,0 +1,14 @@
+﻿FR,AC,API,Pytest_T1,Origin,Evidence
+FR-01,AC-01-01,POST /issues; GET /issues/{id},test_ai_apostrophe_saved_exactly,AI accepted,M3: fails; M3-fixed: passes
+FR-01,AC-01-02; AC-01-03,POST /issues,test_create_issue_title_boundaries,T0 inherited,R0 and M1..M3
+FR-02,AC-02-01,GET /issues,test_issue_filters_use_and_logic,T0 inherited,R0 and M1..M3
+FR-03,AC-03-02; AC-03-03,PATCH /issues/{id},test_ai_mixed_patch_rejected_and_no_fields_changed,AI corrected during review,M2: fails only in T1
+FR-03,AC-03-02,PATCH /issues/{id},test_ai_unknown_field_rejects_combined_patch,AI accepted,R0: passes
+FR-03,AC-03-03,PATCH /issues/{id},test_ai_closed_issue_rejects_priority_edit,AI accepted,R0: passes
+FR-04,AC-04-01; AC-04-02; AC-04-03,PATCH /issues/{id}/status,test_candidate_status_matrix_all_nine,AI drafted; student review pending,M1: 1 parametrization fails
+FR-04,AC-04-02,PATCH /issues/{id}/status,test_closed_issue_cannot_be_reopened,T0 inherited,M1: fails
+FR-04,AC-04-02,PATCH /issues/{id}/status,test_ai_invalid_status_does_not_mutate_issue,AI accepted,R0: passes
+FR-05,AC-05-02,PATCH /issues/{id},test_unassign_issue,T0 inherited,R0: passes
+FR-06,AC-06-02,POST /issues/{id}/comments; GET /issues/{id}/comments,test_candidate_comment_rejects_1001_without_losing_existing,AI drafted; student review pending,R0: passes
+FR-07,AC-07-03,POST /issues,test_ai_invalid_json_list_rejected,AI accepted,R0: passes
+FR-07,AC-07-01,POST /issues; GET /issues,test_issue_data_survives_app_restart,T0 inherited,R0: passes

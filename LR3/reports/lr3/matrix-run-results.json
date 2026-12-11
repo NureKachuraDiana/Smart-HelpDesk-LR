@@ -1,0 +1,142 @@
+[
+  {
+    "version": "R0",
+    "suite": "T0",
+    "exit_code": 0,
+    "duration_seconds": 2.569,
+    "command": "/opt/pyvenv/bin/python -m pytest -q -p pytest_cov.plugin /mnt/data/work_lr3/Smart-HelpDesk-LR-main/LR3/tests/test_issues.py /mnt/data/work_lr3/Smart-HelpDesk-LR-main/LR3/tests/test_comments.py",
+    "last_lines": [
+      "...........................................                              [100%]",
+      "43 passed in 0.90s"
+    ]
+  },
+  {
+    "version": "R0",
+    "suite": "T1",
+    "exit_code": 0,
+    "duration_seconds": 2.587,
+    "command": "/opt/pyvenv/bin/python -m pytest -q -p pytest_cov.plugin /mnt/data/work_lr3/Smart-HelpDesk-LR-main/LR3/tests",
+    "last_lines": [
+      "...........................................................              [100%]",
+      "59 passed in 1.02s"
+    ]
+  },
+  {
+    "version": "M1",
+    "suite": "T0",
+    "exit_code": 1,
+    "duration_seconds": 2.337,
+    "command": "/opt/pyvenv/bin/python -m pytest -q -p pytest_cov.plugin /mnt/data/work_lr3/Smart-HelpDesk-LR-main/LR3/experiments/M1/tests/test_issues.py /mnt/data/work_lr3/Smart-HelpDesk-LR-main/LR3/experiments/M1/tests/test_comments.py",
+    "last_lines": [
+      "=========================== short test summary info ============================",
+      "FAILED tests/test_issues.py::test_closed_issue_cannot_be_reopened - assert 200 == 409",
+      " +  where 200 = <Response [200 OK]>.status_code",
+      "1 failed, 42 passed in 0.82s"
+    ]
+  },
+  {
+    "version": "M1",
+    "suite": "T1",
+    "exit_code": 1,
+    "duration_seconds": 2.582,
+    "command": "/opt/pyvenv/bin/python -m pytest -q -p pytest_cov.plugin /mnt/data/work_lr3/Smart-HelpDesk-LR-main/LR3/experiments/M1/tests",
+    "last_lines": [
+      " +  where 200 = <Response [200 OK]>.status_code",
+      "FAILED tests/test_lr3_candidates.py::test_candidate_status_matrix_all_nine[CLOSED-OPEN-409-CLOSED] - assert 200 == 409",
+      " +  where 200 = <Response [200 OK]>.status_code",
+      "2 failed, 57 passed in 1.05s"
+    ]
+  },
+  {
+    "version": "M2",
+    "suite": "T0",
+    "exit_code": 0,
+    "duration_seconds": 2.169,
+    "command": "/opt/pyvenv/bin/python -m pytest -q -p pytest_cov.plugin /mnt/data/work_lr3/Smart-HelpDesk-LR-main/LR3/experiments/M2/tests/test_issues.py /mnt/data/work_lr3/Smart-HelpDesk-LR-main/LR3/experiments/M2/tests/test_comments.py",
+    "last_lines": [
+      "...........................................                              [100%]",
+      "43 passed in 0.77s"
+    ]
+  },
+  {
+    "version": "M2",
+    "suite": "T1",
+    "exit_code": 1,
+    "duration_seconds": 2.521,
+    "command": "/opt/pyvenv/bin/python -m pytest -q -p pytest_cov.plugin /mnt/data/work_lr3/Smart-HelpDesk-LR-main/LR3/experiments/M2/tests",
+    "last_lines": [
+      "  ",
+      "  - medium",
+      "  + high",
+      "1 failed, 58 passed in 1.05s"
+    ]
+  },
+  {
+    "version": "M3",
+    "suite": "T0",
+    "exit_code": 0,
+    "duration_seconds": 2.325,
+    "command": "/opt/pyvenv/bin/python -m pytest -q -p pytest_cov.plugin /mnt/data/work_lr3/Smart-HelpDesk-LR-main/LR3/experiments/M3/tests/test_issues.py /mnt/data/work_lr3/Smart-HelpDesk-LR-main/LR3/experiments/M3/tests/test_comments.py",
+    "last_lines": [
+      "...........................................                              [100%]",
+      "43 passed in 0.81s"
+    ]
+  },
+  {
+    "version": "M3",
+    "suite": "T1",
+    "exit_code": 1,
+    "duration_seconds": 2.627,
+    "command": "/opt/pyvenv/bin/python -m pytest -q -p pytest_cov.plugin /mnt/data/work_lr3/Smart-HelpDesk-LR-main/LR3/experiments/M3/tests",
+    "last_lines": [
+      "app/main.py:71: OperationalError",
+      "=========================== short test summary info ============================",
+      "FAILED tests/test_lr3_ai.py::test_ai_apostrophe_saved_exactly - sqlite3.OperationalError: near \"Brien\": syntax error",
+      "1 failed, 58 passed in 1.13s"
+    ]
+  },
+  {
+    "version": "M1-fixed",
+    "suite": "T0",
+    "exit_code": 0,
+    "duration_seconds": 2.246,
+    "command": "/opt/pyvenv/bin/python -m pytest -q -p pytest_cov.plugin /mnt/data/work_lr3/Smart-HelpDesk-LR-main/LR3/experiments/M1-fixed/tests/test_issues.py /mnt/data/work_lr3/Smart-HelpDesk-LR-main/LR3/experiments/M1-fixed/tests/test_comments.py",
+    "last_lines": [
+      "...........................................                              [100%]",
+      "43 passed in 0.83s"
+    ]
+  },
+  {
+    "version": "M1-fixed",
+    "suite": "T1",
+    "exit_code": 0,
+    "duration_seconds": 2.378,
+    "command": "/opt/pyvenv/bin/python -m pytest -q -p pytest_cov.plugin /mnt/data/work_lr3/Smart-HelpDesk-LR-main/LR3/experiments/M1-fixed/tests",
+    "last_lines": [
+      "...........................................................              [100%]",
+      "59 passed in 1.00s"
+    ]
+  },
+  {
+    "version": "M3-fixed",
+    "suite": "T0",
+    "exit_code": 0,
+    "duration_seconds": 2.046,
+    "command": "/opt/pyvenv/bin/python -m pytest -q -p pytest_cov.plugin /mnt/data/work_lr3/Smart-HelpDesk-LR-main/LR3/experiments/M3-fixed/tests/test_issues.py /mnt/data/work_lr3/Smart-HelpDesk-LR-main/LR3/experiments/M3-fixed/tests/test_comments.py",
+    "last_lines": [
+      "...........................................                              [100%]",
+      "43 passed in 0.67s"
+    ]
+  },
+  {
+    "version": "M3-fixed",
+    "suite": "T1",
+    "exit_code": 0,
+    "duration_seconds": 2.317,
+    "command": "/opt/pyvenv/bin/python -m pytest -q -p pytest_cov.plugin /mnt/data/work_lr3/Smart-HelpDesk-LR-main/LR3/experiments/M3-fixed/tests",
+    "last_lines": [
+      "...........................................................              [100%]",
+      "59 passed in 0.96s"
+    ]
+  }
+]
