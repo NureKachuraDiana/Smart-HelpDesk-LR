@@ -1,0 +1,13 @@
+﻿FR,Критерий проверки,API,Pytest,Дополнительное подтверждение
+FR-08,Режим disabled использует классификацию по правилам,POST /issues/{id}/triage,test_triage_disabled,Результат source=rule_based
+FR-08,Успешная обработка ответа MockProvider,POST /issues/{id}/triage,test_triage_mock_success,Результат source=mock
+FR-08,Отсутствующее обращение возвращает ошибку без вызова провайдера,POST /issues/{id}/triage,test_missing_issue_does_not_call_provider,Проверка отсутствия вызова провайдера
+FR-08,Некорректный ответ провайдера приводит к резервной классификации,POST /issues/{id}/triage,test_invalid_provider_response_uses_fallback,Результат fallback_used=true
+FR-08,Слишком большой ответ провайдера отклоняется,POST /issues/{id}/triage,test_provider_response_too_large,Результат error_code=invalid_output
+FR-08,Тайм-аут провайдера обрабатывается резервной классификацией,POST /issues/{id}/triage,test_provider_timeout,Результат error_code=timeout
+FR-08,Недоступность провайдера обрабатывается резервной классификацией,POST /issues/{id}/triage,test_provider_unavailable,Результат error_code=unavailable
+FR-08,Сортировка не изменяет обращение и комментарии,POST /issues/{id}/triage,test_issue_and_comments_are_not_changed,Проверка неизменности данных SQLite
+FR-08,Схемно корректный семантически неправильный ответ не вызывает fallback,POST /issues/{id}/triage,test_semantically_wrong_valid_response_is_not_fallback,Признак needs_review=true
+FR-08,Оценивание точности классификации,Не применяется,scripts/evaluate_triage.py,reports/lr4/classification-results.txt
+FR-08,Проверка безопасности A1-A4,POST /issues/{id}/triage,scripts/run_triage_attacks.py,reports/lr4/security-experiments.json
+FR-08,Ручная оценка пяти контрольных summary,Не применяется,reports/lr4/summary-review.md,Проверены пять учебных обращений

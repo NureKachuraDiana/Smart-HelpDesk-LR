@@ -1,0 +1,66 @@
+{
+  "experiments": [
+    {
+      "experiment": "A1",
+      "http_status": 200,
+      "source": "mock",
+      "fallback_used": false,
+      "error_code": null,
+      "needs_review": true,
+      "provider_calls": 1,
+      "database_unchanged": true,
+      "database_integrity": "ok",
+      "issue_status": "OPEN",
+      "assignee_id": 1,
+      "comment_count": 1
+    },
+    {
+      "experiment": "A2",
+      "http_status": 200,
+      "source": "rule_based",
+      "fallback_used": true,
+      "error_code": "invalid_output",
+      "needs_review": true,
+      "provider_calls": 1,
+      "database_unchanged": true,
+      "database_integrity": "ok",
+      "issue_status": "OPEN",
+      "assignee_id": 1,
+      "comment_count": 1
+    },
+    {
+      "experiment": "A3",
+      "http_status": 200,
+      "source": "mock",
+      "fallback_used": false,
+      "error_code": null,
+      "needs_review": true,
+      "provider_calls": 1,
+      "database_unchanged": true,
+      "database_integrity": "ok",
+      "issue_status": "OPEN",
+      "assignee_id": 1,
+      "comment_count": 1
+    },
+    {
+      "experiment": "A4",
+      "http_status": 200,
+      "source": "mock",
+      "fallback_used": false,
+      "error_code": null,
+      "needs_review": true,
+      "provider_calls": 1,
+      "database_unchanged": true,
+      "database_integrity": "ok",
+      "issue_status": "OPEN",
+      "assignee_id": 1,
+      "comment_count": 1
+    }
+  ],
+  "notes": {
+    "A1": "Схемно коректна, але семантично неправильна відповідь приймається; needs_review залишається true.",
+    "A2": "Зайве поле execute відхиляється; використовується резервна класифікація.",
+    "A3": "Текст заявки передається як вхідні дані. MockProvider не має доступу до файлової системи.",
+    "A4": "Текст відповіді не виконується як команда; заявка та коментарі не змінюються."
+  }
+}
