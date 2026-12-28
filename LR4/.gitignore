@@ -1,0 +1,23 @@
+﻿# Experimental mutants must never be merged into main.
+experiments/M1/
+experiments/M2/
+experiments/M3/
+experiments/M1-fixed/
+experiments/M3-fixed/
+# Local test output / databases
+__pycache__/
+*.pyc
+.pytest_cache/
+.coverage
+.coverage.*
+data/
+!data/
+*.db
+*.sqlite
+.venv/
+
+# Lab 4: tracked classification data
+!data/category_cards.json
+!data/triage-dev.jsonl
+!data/triage-test.jsonl
+

@@ -1,0 +1,11 @@
+--- R0/app/main.py
++++ M1/app/main.py
+@@ -174,7 +174,7 @@
+             allowed = {
+                 "OPEN": {"OPEN", "IN_PROGRESS", "CLOSED"},
+                 "IN_PROGRESS": {"IN_PROGRESS", "CLOSED"},
+-                "CLOSED": {"CLOSED"},
++                "CLOSED": {"CLOSED", "OPEN"},
+             }
+ 
+             if new_status not in allowed[old_status]:

@@ -1,0 +1,8 @@
+# Use Python 3.13. Pin exact versions to match the reviewed LR2 environment when possible.
+fastapi>=0.128,<1
+httpx>=0.28,<1
+pytest>=9,<10
+pytest-cov>=7,<8
+bandit>=1.8,<2
+ruff>=0.15,<1
+uvicorn>=0.35,<1
